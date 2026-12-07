@@ -14,6 +14,15 @@ hermes config set webapp.enabled true
 tailscale serve --bg --https=5443 9192
 ```
 > NOTE: you can also ignore `--https` argument if you want to run it on default SSL port
+- Now configure your Tailscale URL as your public url
+```sh
+hermes config set webapp.public_url "https://xxxx.tailxxxx.ts.net:5443"
+```
+- Finally, build the new webapp and replace old dashboard app.
+```sh
+hermes webapp
+```
+- That's it!!!
 
 
 # DEPRECATED
