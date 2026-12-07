@@ -1,3 +1,23 @@
+# Recommended New way:
+- Update to hermes 0.23.5+, which now ships with webapp access
+- Set the dashboard password, you must be already doing it, but you can run it anyways to migrate your old insecure password
+```sh
+hermes dashboard password --username admin
+```
+- Go to your terminal and enable it:
+```sh
+hermes config set webapp.enabled true
+```
+- Open your Hermes desktop app, go to Settings -> Web access -> Restart Gateway
+- If you use tailscale, you can also expose your hermes dashboard to tailscale secure network:
+```sh
+tailscale serve --bg --https=5443 9192
+```
+> NOTE: you can also ignore `--https` argument if you want to run it on default SSL port
+
+
+# DEPRECATED
+
 <a id="readme-top"></a>
 
 <!--
